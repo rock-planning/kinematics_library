@@ -16,7 +16,6 @@
 #pragma once
 
 #include <vector>
-#include <boost/function.hpp>
 #include <string>
 
 #include <Eigen/Core>

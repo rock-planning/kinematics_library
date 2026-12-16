@@ -18,7 +18,6 @@
 #define _SRSKINEMATICSOLVER_HPP_
 
 #include <vector>
-#include <boost/function.hpp>
 #include <string>
 
 #include<iostream>

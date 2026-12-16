@@ -1,8 +1,8 @@
 #ifndef ABSTRACTKINEMATIC_HPP_
 #define ABSTRACTKINEMATIC_HPP_
 
+#include <memory>
 #include <vector>
-#include <boost/function.hpp>
 #include <iostream>
 #include <string>
 #include <base/Eigen.hpp>

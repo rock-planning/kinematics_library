@@ -1,8 +1,8 @@
 #ifndef _TRACIKSOLVER_HPP_
 #define _TRACIKSOLVER_HPP_
 
+#include <memory>
 #include <vector>
-#include <boost/function.hpp>
 #include <string>
 
 #include <iostream>
