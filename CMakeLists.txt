@@ -62,14 +62,17 @@ else(${NLOPT_FOUND})
     message ("-------------------------------------------------------------------------")
 endif()
 
-pkg_check_modules(Dependencies REQUIRED IMPORTED_TARGET ${DEPENDENCIES})
+# No IMPORTED_TARGET: CMake rejects imported targets with include directories that do not
+# exist, and gz-cmake5 (via kdl_parser -> sdformat16, Ubuntu 26.04) has -I.../gz/cmake5 in its
+# .pc file without installing that directory
+pkg_check_modules(Dependencies REQUIRED ${DEPENDENCIES})
 
 # Build the library
 add_library(${TARGET_NAME} SHARED ${SRCS})
 
 target_link_libraries(${TARGET_NAME}
     PUBLIC
-        PkgConfig::Dependencies
+        ${Dependencies_LINK_LIBRARIES}
         Threads::Threads
         Eigen3::Eigen
         yaml-cpp
@@ -81,6 +84,9 @@ target_include_directories(${TARGET_NAME}
         $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:include>
 )
+
+target_include_directories(${TARGET_NAME} SYSTEM PUBLIC ${Dependencies_INCLUDE_DIRS})
+target_compile_options(${TARGET_NAME} PUBLIC ${Dependencies_CFLAGS_OTHER})
 
 list(JOIN DEPENDENCIES " " PKGCONFIG_REQUIRES)
 configure_file("${PROJECT_NAME}.pc.in" "${PROJECT_NAME}.pc" @ONLY)
