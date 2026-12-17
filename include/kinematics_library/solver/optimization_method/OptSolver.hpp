@@ -14,7 +14,6 @@
 
 #include <vector>
 #include <cmath>
-#include <boost/function.hpp>
 #include <string>
 #include <iostream>
 #include <chrono>

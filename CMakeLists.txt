@@ -9,7 +9,6 @@ set(TARGET_NAME ${PROJECT_NAME})
 find_package(PkgConfig REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(Threads REQUIRED)
-find_package(Boost COMPONENTS thread system filesystem REQUIRED)
 find_package(yaml-cpp REQUIRED)
 
 set(DEPENDENCIES
@@ -63,31 +62,31 @@ else(${NLOPT_FOUND})
     message ("-------------------------------------------------------------------------")
 endif()
 
-pkg_check_modules(Dependencies REQUIRED IMPORTED_TARGET ${DEPENDENCIES})
+# No IMPORTED_TARGET: CMake rejects imported targets with include directories that do not
+# exist, and gz-cmake5 (via kdl_parser -> sdformat16, Ubuntu 26.04) has -I.../gz/cmake5 in its
+# .pc file without installing that directory
+pkg_check_modules(Dependencies REQUIRED ${DEPENDENCIES})
 
 # Build the library
 add_library(${TARGET_NAME} SHARED ${SRCS})
 
 target_link_libraries(${TARGET_NAME}
     PUBLIC
-        PkgConfig::Dependencies
+        ${Dependencies_LINK_LIBRARIES}
         Threads::Threads
         Eigen3::Eigen
         yaml-cpp
-        Boost::thread
-        ${Boost_SYSTEM_LIBRARY}
-        ${Boost_FILESYSTEM_LIBRARY}
         ${CMAKE_DL_LIBS}
 )
 
 target_include_directories(${TARGET_NAME}
     PUBLIC
-        ${BOOST_INCLUDE_DIR}
         $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:include>
 )
 
-set(PKGCONFIG_LIBS "${PKGCONFIG_LIBS} -lboost_system -lboost_thread -lboost_filesystem")
+target_include_directories(${TARGET_NAME} SYSTEM PUBLIC ${Dependencies_INCLUDE_DIRS})
+target_compile_options(${TARGET_NAME} PUBLIC ${Dependencies_CFLAGS_OTHER})
 
 list(JOIN DEPENDENCIES " " PKGCONFIG_REQUIRES)
 configure_file("${PROJECT_NAME}.pc.in" "${PROJECT_NAME}.pc" @ONLY)

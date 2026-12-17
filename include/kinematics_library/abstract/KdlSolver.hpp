@@ -2,7 +2,6 @@
 #define _KDLSOLVER_HPP_
 
 #include <vector>
-#include <boost/function.hpp>
 #include <string>
 
 #include<iostream>

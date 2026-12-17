@@ -2,7 +2,6 @@
 #define _IKFASTSOLVER_HPP_
 
 #include <vector>
-#include <boost/function.hpp>
 #include <string>
 
 #include "kinematics_library/abstract/AbstractKinematics.hpp"
